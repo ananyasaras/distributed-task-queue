@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  worker:
+    build: .
+    command: python worker.py
+    depends_on:
+      redis:
+        condition: service_healthy
+    deploy:
+      replicas: 3       # `docker compose up --scale worker=5` also works
+    environment:
+      - REDIS_HOST=redis
+
+  reaper:
+    build: .
+    command: python reaper.py 30
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      - REDIS_HOST=redis
