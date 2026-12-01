@@ -5,6 +5,7 @@ reliability mechanics (at-least-once delivery, retries, dead-lettering,
 crash recovery) are visible and explainable rather than hidden inside
 Celery/RQ internals.
 
+[![CI](https://github.com/ananyasaras/lfu-lru-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/ananyasaras/lfu-lru-cache/actions/workflows/ci.yml)
 ## Why this demonstrates systems/concurrency depth
 
 Any number of **producer** processes and **worker** processes can point at
